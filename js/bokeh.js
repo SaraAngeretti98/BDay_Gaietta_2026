@@ -5,14 +5,14 @@ function createBokeh() {
     container.replaceChildren();
 
     const numberOfDots = 100;
-
+    
     const colors = [
-        "rgba(20, 35, 65, 0.38)",
-        "rgba(35, 55, 85, 0.32)",
-        "rgba(255, 239, 210, 0.55)",
-        "rgba(255, 248, 230, 0.42)",
-        "rgba(230, 145, 75, 0.38)",
-        "rgba(245, 180, 125, 0.32)"
+        "rgba(242, 145, 132, 0.42)", // salmone
+        "rgba(255, 190, 160, 0.38)", // pesca
+        "rgba(255, 230, 150, 0.48)", // giallo pastello
+        "rgba(255, 248, 225, 0.50)", // crema
+        "rgba(165, 215, 185, 0.38)", // verde menta
+        "rgba(165, 205, 235, 0.38)"  // azzurro pastello
     ];
 
     for (let i = 0; i < numberOfDots; i++) {

@@ -718,7 +718,8 @@ button {
 }
 
 #bokeh-container.active {
-    background-color: #829bb8;
+    background-color: #FFFAEB;
+    // background-color: #F5DCD5;
 }
 
 .bokeh-dot {
@@ -742,14 +743,7 @@ button {
 }
 
 .bg-intro {
-    background:
-        linear-gradient(
-            135deg,
-            #101b2d 0%,
-            #263b55 35%,
-            #a65e4b 70%,
-            #ef8547 100%
-        );
+    background-color: #FFFAEB;
 }
 
 .bg-too-early {

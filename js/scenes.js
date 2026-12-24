@@ -1,8 +1,9 @@
 function showIntroScene(scene) {
     setBackground("bg-intro");
-    const title = createElement("h1", "Helloooooooooouuuuuh, Fefabo! 😎");
-    const message = createElement("p", "I have a little surprise for you.");
-    const button = createElement("button", "Show me!");
+    createBokeh();
+    const title = createElement("h1", "Hi Gaiaaaaa!!");
+    const message = createElement("p", "I have a little surprise for you. You ready?");
+    const button = createElement("button", "Yesss!!");
     title.classList.add("scene-title");
     message.classList.add("scene-message");
     button.classList.add("primary-button");
@@ -38,8 +39,9 @@ function showTooEarlyScene(scene) {
     const contentContainer = document.createElement("div");
     contentContainer.classList.add("too-early-container");
     buttonsContainer.append(openButton, goBackButton);
-    // Data per sbloccare il regalo: 5 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
-    const today = new Date();
+    // Data per sbloccare il regalo: 27 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
+    // const today = new Date();
+    const today = testBirthdayDate;
     // Data di sblocco del regalo
     const unlockDate = new Date(
         birthdayYear,
@@ -58,7 +60,7 @@ function showTooEarlyScene(scene) {
     const maxDistance = 180;
     function escapeButton() {
         const buttonRect = openButton.getBoundingClientRect();
-        // recupero la posizoine originale del pulsante
+        // recupero la posizione originale del pulsante
         const baseLeft = buttonRect.left - currentX;
         const baseTop = buttonRect.top - currentY;
         let x, y;
@@ -135,16 +137,15 @@ function showTooEarlyScene(scene) {
 
 function showBirthdayDayUnlockedScene(scene) {
     setBackground("bg-bday-unlocked");
-    createBokeh();
     // 1. creo gli elementi
     const title = createElement("h1", "Happy Birthday!!! 🥳");
-    // const message = createElement("p", "I've been waiting for you... 💜");
+    const message = createElement("p", "I've been waiting for you... 💜");
     const letsGoButton = createElement("button", "Let's go! ✨");
     // 2. imposto classi/event listener
     letsGoButton.addEventListener("click", () => {
         changeScene(showCakeScene);
     });
-    scene.append(title, letsGoButton);
+    scene.append(title, message, letsGoButton);
 }
 
 // nuova funzione di supporto
@@ -199,7 +200,7 @@ function showCakeScene(scene) {
         cakeContainer.classList.add("hide");
 
         const cake = document.createElement("img");
-        cake.src = "assets/images/cake-full2.svg";
+        cake.src = "assets/images/cake-full3.svg";
         cake.classList.add("cake");
 
         cakeContainer.append(cake);
