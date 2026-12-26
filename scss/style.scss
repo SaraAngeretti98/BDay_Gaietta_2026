@@ -27,7 +27,15 @@ h1 {
     white-space: nowrap;
     font-family: $font-heading;
     font-weight: 400;
-    color: #8ccec6;
+    color: #9ad6cf;
+    
+    &.birthday-title {
+        color: #fff0b3;
+    }
+    
+    &.envelope-title {
+        color: #977d47;
+    }
 }
 
 p {
@@ -386,6 +394,123 @@ button {
     }
 }
 
+// balloon scene (tra cake e envelope scene)
+.balloon-container {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.balloon-image {
+    position: absolute;
+    left: 50%;
+    top: 70%;
+
+    width: clamp(110px, 28vw, 260px);
+
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 25%;
+
+    opacity: 0;
+}
+
+// COMPARSA
+.balloon-appear {
+    animation: balloon-appear 400ms ease-out forwards;
+}
+
+@keyframes balloon-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+}
+
+.balloon-visible {
+    opacity: 1;
+}
+
+// GONFIAGGIO
+.balloon-inflate {
+    animation: balloon-inflate 7500ms ease-in-out forwards;
+}
+
+@keyframes balloon-inflate {
+    // Dimensione iniziale
+    0% {
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    // Primo gonfiaggio
+    12% {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    // Rinculo
+    16% {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    // Pausa
+
+    // Secondo gonfiaggio
+    35% {
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+
+    // Rinculo
+    39% {
+        transform: translate(-50%, -50%) scale(1.65);
+    }
+
+    // Pausa
+
+    // Terzo gonfiaggio
+    58% {
+        transform: translate(-50%, -50%) scale(3.8);
+    }
+
+    // Rinculo
+    62% {
+        transform: translate(-50%, -50%) scale(3.5);
+    }
+
+    // Pausa
+
+    // Quarto gonfiaggio
+    82% {
+        transform: translate(-50%, -50%) scale(7);
+    }
+
+    // Rinculo
+    86% {
+        transform: translate(-50%, -50%) scale(6.6);
+    }
+
+    // Pausa e gonfiaggio finale
+    100% {
+        transform: translate(-50%, -50%) scale(25);
+    }
+}
+
+// ESPLOSIONE
+.balloon-popped {
+    height: 100vh;
+    width: auto;
+    max-height: 100vh;
+    top: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+
 // cake scene
 .cake {
     width: min(90vw, 450px);
@@ -394,7 +519,7 @@ button {
 
 .cake-title,
 .cake-message {
-    color: #40536f;
+    color: #8caa8e;
 }
 
 .cake-container {
@@ -425,171 +550,6 @@ button {
     top: -41px;
     left: 45%;
     transform: translateX(-50%);
-}
-
-.cake-shake {
-    animation: shake 0.75s;
-}
-
-.cake-wobble {
-    //animation: wobble 0.75s;
-    animation: wobble 2.5s;
-}
-
-@keyframes shake {
-    0% { transform: translateX(0); }
-    10% { transform: translateX(-10px); }
-    20% { transform: translateX(10px); }
-    30% { transform: translateX(-10px); }
-    40% { transform: translateX(10px); }
-    50% { transform: translateX(-10px); }
-    60% { transform: translateX(10px); }
-    70% { transform: translateX(-10px); }
-    80% { transform: translateX(10px); }
-    90% { transform: translateX(-10px); }
-    100% { transform: translateX(0); }
-}
-
-@keyframes wobble {
-    0%   { transform: rotate(0deg); }
-    25%  { transform: rotate(1deg); }
-    50%  { transform: rotate(-1deg); }
-    60%  { transform: rotate(2deg); }
-    65%  { transform: rotate(-2deg); }
-    70%  { transform: rotate(2deg); }
-    75%  { transform: rotate(-2deg);}
-    80%  { transform: rotate(3deg); }
-    82%  { transform: rotate(-3deg); }
-    84%  { transform: rotate(3deg); }
-    86%  { transform: rotate(-3deg); }
-    88%  { transform: rotate(3deg); }
-    90%  { transform: rotate(-4deg); }
-    91%  { transform: rotate(4deg); }
-    92%  { transform: rotate(-4deg); }
-    93%  { transform: rotate(4deg); }
-    94%  { transform: rotate(-4deg); }
-    95%  { transform: rotate(4deg); }
-    96%  { transform: rotate(-4deg); }
-    97%  { transform: rotate(4deg); }
-    98%  { transform: rotate(-4deg); }
-    99%  { transform: rotate(4deg); }
-    100% { transform: rotate(0deg); }
-}
-
-.exploding-cake-container {
-    position: fixed;
-    display: none;
-    width: 102.5vw;
-    height: 102.5vh;
-    top: 39.5%;
-    left: 49.5%;
-    transform: translate(-50%, -50%);
-    z-index: 57;
-    pointer-events: none;
-
-    &.show {
-        display: block;
-        
-        .snow1-cake-scene,
-        .snow5-cake-scene,
-        .snow6-cake-scene {
-            animation: snow-appear 0.75s ease-out forwards;
-        }
-    }
-    
-    &.dripping {
-        .snow1-cake-scene,
-        .snow5-cake-scene,
-        .snow6-cake-scene {
-            animation: snow-fall 1.75s ease-in forwards;
-        }
-    }
-
-    .snow1-cake-scene,
-    .snow5-cake-scene,
-    .snow6-cake-scene {
-        position: absolute;
-        width: 100%;
-        height: auto;
-        left: 0;
-    }
-
-    // .snow1-cake-scene,
-    // .snow2-cake-scene,
-    // .snow3-cake-scene,
-    // .snow4-cake-scene,
-    // .snow5-cake-scene,
-    // .snow6-cake-scene {
-    //     position: absolute;
-    //     width: 100%;
-    //     height: auto;
-    //     left: 0;
-    // }
-
-    .snow1-cake-scene {
-        top: -10%; z-index: 1; 
-    }
-    // .snow2-cake-scene {
-    //     top: 13%; 
-    //     z-index: 5;
-    // }
-    // .snow3-cake-scene {
-    //     top: 35%;
-    //     z-index: 4;
-    // }
-    // .snow4-cake-scene {
-    //     bottom: 0.5%;
-    //     z-index: 3;
-    // }
-    .snow5-cake-scene {
-        bottom: -15%;
-        z-index: 5;
-    }
-    .snow6-cake-scene {
-        bottom: -10%; z-index: 6; 
-    }
-
-    .snow2-cake-scene,
-    .snow3-cake-scene,
-    .snow4-cake-scene {
-        display: none;
-    }
-}
-
-// Comparsa ed esplosione della glassa
-@keyframes snow-appear {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-    60% {
-        transform: scale(1.25);
-        opacity: 1;
-    }
-    // 80% {
-    //     transform: scale(0.95);
-    //     opacity: 1;
-    // }
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-// Colata della glassa verso il basso
-@keyframes snow-fall {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 1;
-    }
-    10% {
-        transform: scale(1) translateY(2.5vh);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(1) translateY(250vh);
-        opacity: 1;
-    }
 }
 
 // envelope scene
@@ -725,7 +685,8 @@ button {
 
 .letter-window {
     position: absolute;
-    left: 0%;
+    left: 0;
+    right: 0;
     top: 0;
     bottom: 0;
 
@@ -745,14 +706,16 @@ button {
     flex-direction: column;
     justify-content: flex-start;
     opacity: 0;
-    font-family: "IndieFlower", cursive;
 }
 
 .letter-text p {
     margin: 0 0.5rem;
+    font-family: "IndieFlower", cursive;
     font-size: 0.95rem;
     line-height: 1.55;
     text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
     color: #101b2d;
 
     &.letter-signature,
@@ -924,7 +887,7 @@ button {
 }
 
 .bg-too-early {
-    background-color: #b8a482;
+    background-color: #dcbc86;
 
     background-image:
         linear-gradient(
@@ -943,37 +906,58 @@ button {
 
 .bg-daisy {
     background:
-        radial-gradient(
-            circle at 0% 0%,
-            rgb(255, 195, 170) 0%,
-            rgb(255, 252, 235) 25%,
-            rgb(255, 235, 160) 50%,
-            rgb(215, 255, 240) 75%,
-            rgb(215, 235, 255) 100%
-            );
+    radial-gradient(
+        circle at 0% 0%,
+        rgb(255, 195, 170) 0%,
+        rgb(255, 252, 235) 25%,
+        rgb(255, 235, 160) 50%,
+        rgb(215, 255, 240) 75%,
+        rgb(215, 235, 255) 100%
+        );
+    }
+    
+.bg-bday-unlocked {
+    background-color: #b9897b;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 240, 230, 0.375) 55px,
+            transparent 25px
+        ),
+        linear-gradient(
+            0deg,
+            rgba(255, 240, 230, 0.375) 55px,
+        transparent 25px
+        );
+
+    background-size: 65px 65px;
 }
 
 .bg-cake {
     background:
-        radial-gradient(
-            ellipse at 50% 40%,
-            #fff5e9 0%,
-            #dfb7b2 55%,
-            #ef8547 100%
-            );
-            // ellipse at 50% 40%,
-            // #fff5e9 0%,
-            // #f8dfcf 55%,
-            // #dfb7b2 100%
+    radial-gradient(
+        ellipse at 50% 50%,
+        #fffeed 20%,
+        #fffcc2 60%,
+        #d9fff2 100%
+        );
+        // ellipse at 50% 40%,
+        // #fff5e9 0%,
+        // #f8dfcf 55%,
+        // #dfb7b2 100%
 }
 
 .bg-envelope {
     background:
-        linear-gradient(
-            45deg,
-            #101B2D 0%,
-            #263B55 35%,
-            #A65E4B 70%,
-            #EF8547 100%
+    radial-gradient(
+        ellipse at 50% 50%,
+        #fffeed 20%,
+        #d9fff2 60%,
+        #d7ebff 100%
         );
+        // ellipse at 50% 40%,
+        // #fff5e9 0%,
+        // #f8dfcf 55%,
+        // #dfb7b2 100%
 }

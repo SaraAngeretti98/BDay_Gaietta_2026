@@ -26,8 +26,8 @@ function showTooEarlyScene(scene) {
     const contentContainer = document.createElement("div");
     contentContainer.classList.add("too-early-container");
     // Data per sbloccare il regalo: 27 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
-    // const today = new Date();
-    const today = testBirthdayDate;
+    const today = new Date();
+    // const today = testBirthdayDate;
     // Data di sblocco del regalo
     const unlockDate = new Date(
         birthdayYear,
@@ -182,9 +182,10 @@ function showDaisyScene(scene) {
 function showBirthdayDayUnlockedScene(scene) {
     setBackground("bg-bday-unlocked");
     // 1. creo gli elementi
-    const title = createElement("h1", "Happy Birthday!!! 🥳");
-    const message = createElement("p", "I've been waiting for you... 💜");
+    const title = createElement("h1", "Happy Birthday!!! 🥳🎉");
+    const message = createElement("p", "I've been waiting for you... 💛");
     const letsGoButton = createElement("button", "Let's go! ✨");
+    title.classList.add("birthday-title");
     // 2. imposto classi/event listener
     letsGoButton.addEventListener("click", () => {
         changeScene(showCakeScene);
@@ -226,54 +227,59 @@ function relightRandomCandle(candles) {
     candle.flame.style.display = "block";
 }
 
-let explodingCakeContainer;
+let balloonContainer;
+let balloon;
+
+// nuova funzione di supporto
+function showBalloonSequence() {
+    balloonContainer = document.createElement("div");
+    balloonContainer.classList.add("balloon-container");
+
+    balloon = document.createElement("img");
+    balloon.src = "assets/images/balloon-full.svg";
+    balloon.classList.add("balloon-image", "balloon-appear");
+
+    balloonContainer.append(balloon);
+    document.body.append(balloonContainer);
+
+    // Dopo la dissolvenza inizia il gonfiaggio
+    setTimeout(() => {
+        balloon.classList.remove("balloon-appear");
+        balloon.classList.add("balloon-visible");
+        balloon.classList.add("balloon-inflate");
+
+        // Quando termina il gonfiaggio, cambia scena
+        balloon.addEventListener("animationend", () => {
+            changeScene(showEnvelopeScene);
+        }, { once: true });
+    }, 750);
+}
 
 function showCakeScene(scene) {
     setBackground("bg-cake");
+
     const title = createElement("h1", "Make a wish! ✨");
     title.classList.add("cake-title");
+    
     const loading = createElement("p", "Preparing your cake...");
     loading.classList.add("cake-message");
+    
     scene.append(title, loading);
 
     setTimeout(() => {
         const candlesHint = createElement("p", "Blow out all the candles!");
         candlesHint.classList.add("hide", "cake-message");
+
         const cakeContainer = document.createElement("div");
-        cakeContainer.classList.add("cake-container");
-        cakeContainer.classList.add("hide");
+        cakeContainer.classList.add("cake-container", "hide");
 
         const cake = document.createElement("img");
         cake.src = "assets/images/cake-full3.svg";
         cake.classList.add("cake");
 
         cakeContainer.append(cake);
-        
-        // NUOVO BLOCCO: contenitore dell'effetto neve
-        explodingCakeContainer = document.createElement("div");
-        explodingCakeContainer.classList.add("exploding-cake-container");
-
-        // 1a immagine: parte superiore della neve
-        const snowTop = document.createElement("img");
-        snowTop.src = "assets/images/snow1.png";
-        snowTop.classList.add("snow1-cake-scene");
-
-        // 2a immagine: parte inferiore della neve
-        const snowMiddle = document.createElement("img");
-        snowMiddle.src = "assets/images/snow5.png";
-        snowMiddle.classList.add("snow5-cake-scene");
-
-        // 3a immagine: parte inferiore della neve
-        const snowBottom = document.createElement("img");
-        snowBottom.src = "assets/images/snow6.png";
-        snowBottom.classList.add("snow6-cake-scene");
-
-        // aggiungo al contenitore
-        explodingCakeContainer.append(snowTop, snowMiddle, snowBottom);
-
         scene.append(candlesHint);
-        document.body.append(explodingCakeContainer);
-
+        
         const candlePositions = [30, 40, 50, 60, 70];
         const candles = [];
 
@@ -312,15 +318,7 @@ function showCakeScene(scene) {
                         }, 750);
                     } else {
                         setTimeout(() => {
-                            cakeContainer.classList.add("cake-wobble");
-                            // quando finisce l'animazione della torta
-                            setTimeout(() => {
-                                // compare la glassa con l'effetto splat
-                                explodingCakeContainer.classList.add("show");
-                                setTimeout(() => {
-                                    changeScene(showEnvelopeScene);
-                                }, 1500);
-                            }, 2500);
+                            showBalloonSequence();
                         }, 250);
                     }
                 }
@@ -334,6 +332,7 @@ function showEnvelopeScene(scene) {
     setBackground("bg-envelope");
     const title = createElement("h1", "Happy birthday, Gaia! 🎉");
     const loading = createElement("p", "Just a little second...");
+    title.classList.add("envelope-title");
     scene.append(title, loading);
 
     setTimeout(() => {
@@ -348,20 +347,30 @@ function showEnvelopeScene(scene) {
         const paper = document.createElement("img");
         paper.src = "assets/images/letter-paper-empty.png";
         paper.classList.add("envelope-paper");
+
+        paper.addEventListener("load", () => {
+            // Il palloncino esplode
+            balloon.src = "assets/images/balloon-popped.svg";
+            balloon.classList.remove("balloon-inflate");
+            balloon.classList.add("balloon-popped");
         
+            // Rimane visibile per 2 secondi
+            setTimeout(() => {
+                balloonContainer.remove();
+            }, 2000);
+        }, { once: true });
+
         const letterText = document.createElement("div");
         letterText.classList.add("letter-text");
 
         letterText.innerHTML = `
-            <p class="letter-date">05/12/2026</p>
-            <p>Caro Fabio,</p>
-            <p>tanti tanti auguri!!</p>
-            <p>Ho scelto il blu notte e l'arancione per questo bigliettino perché mi sembravano i colori che più ti rappresentano. L'arancione per quell'energia e quella vivacità che porti con te, e che inevitabilmente finiscono per contagiare chi ti sta intorno, riuscendo a far ridere perfino chi pensa di non aver neanche un sorriso in sé. Il blu notte, invece, per quel senso di tranquillità, sicurezza e familiarità che riesci a trasmettere, un po' come un posto in cui sai di poter tornare e sentirti a casa.</p>
-            <p>Credo che una delle tue qualità più belle sia proprio il modo in cui riesci a far sentire le persone intorno a te. Che si tratti di amici di vecchia data o di persone entrate da poco nella tua vita, hai sempre il modo di far capire loro che ci sei. Sai interessarti davvero a quello che succede agli altri, coinvolgerli, ascoltarli e, quando serve, dispensare consigli che sono spesso tanto graditi quanto sorprendentemente precisi e diretti al punto. E hai anche questa curiosa capacità di azzeccare il momento in cui qualcuno ha più bisogno di sentirsi ascoltato, magari ancora prima che se ne renda conto. Il tutto intervallato da qualche battuta che, devo ammetterlo, ogni tanto riesce addirittura ad essere anche divertente.</p>
-            <p>Sei uno dei miei migliori amici e, senza troppi giri di parole, uno di quelli che chiunque sarebbe fortunato ad avere nella propria vita, ma che non tutti sanno meritarsi. Io sono decisamente grata di averti nella mia e spero di riuscire, nel tempo, a essere anche solo una parte dell'amico che sei tu per me. Perché se c'è qualcuno che merita di avere accanto persone capaci di esserci allo stesso modo, quello sei sicuramente tu.</p>
-            <p>Spero che quest'anno ti riservi qualche bella avventura, un po' di novità, più occasioni possibili per divertirti e, soprattutto, un sacco di motivi per essere felice.</p>
-            <p>E adesso basta con i sentimentalismi, che rischio seriamente di mettermi a vomitare.</p>
-            <p>Buon compleanno!</p>
+            <p class="letter-date">27/12/2026</p>
+            <p>Cara Gaia,</p>
+            <p>tanti tanti auguri!</p>
+            <p>Un altro anno è passato e sono davvero grata di poter festeggiare ancora una volta questo giorno con te. Ci tenevo a dedicarti qualche parola in più, perché sono contenta di averti nella mia vita e di aver avuto modo, nel tempo, di conoscerti sempre meglio.</p>
+            <p>La tua vivacità e la tua dolcezza sono un po' come una pennellata di colore nelle mie giornate, portano leggerezza ed allegria nella mia quotidianità. Sono qualità che apprezzo tantissimo di te e che si accompagnano a tante altre cose che ammiro. Sei un vero role model per me, non soltanto come donna, ma soprattutto come informatica. Averti vicino, poter osservare il tuo percorso e vedere i traguardi che raggiungi è per me una continua fonte di ispirazione. Mi auguro di poter ottenere, un giorno, tanti dei successi che hai raggiunto tu, grazie alla tua bravura e al tuo impegno.</p>
+            <p>E adesso si apre anche un nuovo capitolo professionale! Dopo tutto il tempo e l'energia che hai dedicato alla ricerca di un cambiamento, sono davvero felice che sia arrivata questa opportunità. Ti auguro di trovare nel nuovo lavoro tutto quello che speravi, di sentirti valorizzata e di toglierti tantissime soddisfazioni. Ma soprattutto ti auguro un anno pieno di successi anche al di fuori dell'ufficio, di nuove esperienze, belle sorprese e tutto ciò che ti rende felice.</p>
+            <p>Buon compleanno, Gaietta! Ti meriti tante belle cose, dentro e fuori dal lavoro. Ti voglio bene!</p>
             <p class="letter-signature">Sara</p>
         `;
 
@@ -374,10 +383,6 @@ function showEnvelopeScene(scene) {
         letterWindow.append(letterText);
 
         letter.append(paper, letterWindow);
-
-        const circleImage = document.createElement("img");
-        circleImage.src = "assets/images/circle-game.png";
-        circleImage.classList.add("interlude-image");
 
         const envelopeFront = document.createElement("img");
         envelopeFront.src = "assets/images/envelope-front.png";
@@ -420,20 +425,7 @@ function showEnvelopeScene(scene) {
             sealLeft
         ];
 
-        const envelopeImages = [
-            envelopeBack,
-            paper,
-            envelopeFront,
-            envelopeFlapClose,
-            envelopeFlapOpen,
-            sealTop,
-            sealBottom,
-            sealLeft,
-            sealRight,
-            circleImage
-        ];
-
-        envelopeContainer.append(envelopeBack, letter, circleImage, envelopeFront, envelopeFlapClose, envelopeFlapOpen, sealContainer);
+        envelopeContainer.append(envelopeBack, letter, envelopeFront, envelopeFlapClose, envelopeFlapOpen, sealContainer);
 
         loading.remove();
         const scrollHint = createElement("p", "Scroll from the top to read more!");
@@ -441,26 +433,9 @@ function showEnvelopeScene(scene) {
 
         scene.append(scrollHint, envelopeContainer);
 
-        explodingCakeContainer.classList.add("dripping");
-
-        let imagesLoaded = 0;
-
-        function checkImageLoaded() {
-            imagesLoaded++;
-
-            // if (imagesLoaded === envelopeImages.length) {
-            //     explodingCakeContainer.classList.add("dripping");
-            // }
+        if (paper.complete && paper.naturalWidth > 0) {
+            paper.dispatchEvent(new Event("load"));
         }
-
-        envelopeImages.forEach(image => {
-            if (image.complete) {
-                checkImageLoaded();
-            } else {
-                image.addEventListener("load", checkImageLoaded, { once: true });
-                image.addEventListener("error", checkImageLoaded, { once: true });
-            }
-        });
 
         // animazioni
         let piecesLeft = 4;
@@ -497,52 +472,27 @@ function showEnvelopeScene(scene) {
             }, { once: true });
         
             setTimeout(() => {
-                setTimeout(() => {
-        
-                    // 1. esce l'img
-                    circleImage.classList.add("rise");
-        
-                    circleImage.addEventListener("animationend", () => {
-        
-                        // 2. rimane visibile per 3 secondi
-                        setTimeout(() => {
-        
-                            // 3. riscende
-                            circleImage.classList.remove("rise");
-                            void circleImage.offsetWidth;
-                            circleImage.classList.add("sink");
-        
-                            circleImage.addEventListener("animationend", () => {
-        
-                                // 4. la tolgo
-                                circleImage.remove();
-        
-                                // 5. ora la lettera
-                                letter.classList.add("rise");
-        
-                                letter.addEventListener("animationend", () => {
-                                    envelopeFront.classList.add("fade-out");
-                                    envelopeFlapClose.classList.add("fade-out");
-                                    envelopeFlapOpen.classList.add("fade-out");
-                                    envelopeBack.classList.add("fade-out");
-        
-                                    setTimeout(() => {
-                                        letterText.classList.add("show");
-                                        sealContainer.remove();
-        
-                                        setTimeout(() => {
-                                            scrollHint.classList.remove("hide");
-                                            scrollHint.classList.add("show");
-                                        }, 1250);
-                                    }, 1250);
-                                }, { once: true });
-                            }, { once: true });
-                        }, 3000);
-                    }, { once: true });
-                }, 1250);
-            }, 750);
-        }
+                letter.classList.add("rise");
 
+                letter.addEventListener("animationend", () => {
+                    envelopeFront.classList.add("fade-out");
+                    envelopeFlapClose.classList.add("fade-out");
+                    envelopeFlapOpen.classList.add("fade-out");
+                    envelopeBack.classList.add("fade-out");
+
+                    setTimeout(() => {
+                        letterText.classList.add("show");
+                        sealContainer.remove();
+
+                        setTimeout(() => {
+                            scrollHint.classList.remove("hide");
+                            scrollHint.classList.add("show");
+                        }, 1250);
+                    }, 1250);
+                }, { once: true });
+            }, 2000);
+        }
+    
         sealContainer.addEventListener("click", () => {
             if (piecesLeft === 4) {
                 sealTop.classList.add("detach", "detach-top");

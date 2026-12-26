@@ -4,7 +4,7 @@ const birthdayMonth = 11; // December
 const birthdayDay = 27;
 
 // data fittizia per test
-const testBirthdayDate = new Date(2026, 11, 26, 0, 0, 1);
+const testBirthdayDate = new Date(2026, 11, 28, 0, 0, 1);
 
 // scena "too early"
 const earlyMessages = [
