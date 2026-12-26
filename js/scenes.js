@@ -2,11 +2,11 @@ function showIntroScene(scene) {
     setBackground("bg-intro");
     createBokeh();
     const title = createElement("h1", "Hi Gaiaaaaa!!");
-    const message = createElement("p", "I have a little surprise for you. You ready?");
-    const button = createElement("button", "Yesss!!");
+    const message = createElement("p", "I have a little surprise for you.");
+    const button = createElement("button", "Open me ✨");
     title.classList.add("scene-title");
     message.classList.add("scene-message");
-    button.classList.add("primary-button");
+    button.classList.add("button");
     button.addEventListener("click", () => {
         // changeScene(showEnvelopeScene);
         changeScene(showTooEarlyScene);
@@ -17,28 +17,14 @@ function showIntroScene(scene) {
 function showTooEarlyScene(scene) {
     setBackground("bg-too-early");
     // 1. creo gli elementi
-    const title = createElement("h1", "It's not ready yet... 😢");
     const message = createElement("p", "");
-    const openButton = createElement("button", "Open me ✨");
+    const messageReady = createElement("p", "You ready?");
+    const openButton = createElement("button", "Yesss!");
     openButton.classList.add("open-button");
-    const goBackButton = createElement("button", "Go back 🔙");
-    const raceContainer = document.createElement("div");
-    raceContainer.classList.add("race-container");
-    const raceCircuit = document.createElement("img");
-    raceCircuit.src = "assets/images/race-circuit1.svg";
-    raceCircuit.classList.add("race-circuit");
-    const raceCar = document.createElement("img");
-    raceCar.src = "assets/images/race-circuit-with-car1.svg";
-    raceCar.classList.add("race-car");
-    raceContainer.append(raceCircuit, raceCar);
-    raceContainer.classList.add("hide");
-    title.classList.add("too-early-title");
     message.classList.add("too-early-message");
-    const buttonsContainer = document.createElement("div");
-    buttonsContainer.classList.add("buttons-container");
+    messageReady.classList.add("too-early-ready-message");
     const contentContainer = document.createElement("div");
     contentContainer.classList.add("too-early-container");
-    buttonsContainer.append(openButton, goBackButton);
     // Data per sbloccare il regalo: 27 dicembre 2026 00:00:01, JavaScript inizia a contare da 0 i mesi
     // const today = new Date();
     const today = testBirthdayDate;
@@ -50,89 +36,147 @@ function showTooEarlyScene(scene) {
         0, 0, 1
     );
     const isUnlocked = today >= unlockDate;
-    let clickAttempts = 0;
-    let rotation = 0;
-    let escapeAttempts = 0;
-    let currentX = 0;
-    let currentY = 0;
-    const maxEscapes = 3;
-    const minDistance = 100;
-    const maxDistance = 180;
-    function escapeButton() {
-        const buttonRect = openButton.getBoundingClientRect();
-        // recupero la posizione originale del pulsante
-        const baseLeft = buttonRect.left - currentX;
-        const baseTop = buttonRect.top - currentY;
-        let x, y;
-        let validPosition = false;
-        // cerco una posizione casuale che rimanga denro lo schermo
-        for (let i = 0; i < 100; i++) {
-            const angle = Math.random() * Math.PI * 2;
-            const distance = minDistance + Math.random() * (maxDistance - minDistance);
-            x = Math.cos(angle) * distance;
-            y = Math.sin(angle) * distance;
-            const newLeft = baseLeft + x;
-            const newTop = baseTop + y;
-            const margin = 16;
-            if (
-                newLeft >= margin &&
-                newTop >= margin &&
-                newLeft + buttonRect.width <= window.innerWidth - margin &&
-                newTop + buttonRect.height <= window.innerHeight - margin
-            ) {
-                validPosition = true;
-                break;
-            }
-        }
-        if (validPosition) {
-            currentX = x;
-            currentY = y;
-            openButton.style.transform = `translate(${x}px, ${y}px)`;
-        }
-    }
+
     if (isUnlocked) {
         changeScene(showBirthdayDayUnlockedScene);
         return;
     }
-    title.classList.add("hide");
 
     // 2. imposto classi/event listener
-    // Per ora nascosto
-    goBackButton.classList.add("hide");
+    let clickAttempts = 0;
     openButton.addEventListener("click", () => {
-        // 1. Le prime tre volte il pulsante scappa
-        if (escapeAttempts < maxEscapes) {
-            escapeButton();
-            escapeAttempts++;
-            return;
-        }
-        // 2. Al quarto click si lascia prendere
-        if (escapeAttempts === maxEscapes) {
-            currentX = 0;
-            currentY = 0;
-            openButton.style.transform = "translate(0px, 0px)";
-            escapeAttempts++;
-            return;
-        }
-        // 3. Dal quinto click inizia la scena
-        title.classList.remove("hide");
-        raceContainer.classList.remove("hide");
-        const messageIndex = clickAttempts % earlyMessages.length;
-        message.textContent = earlyMessages[messageIndex];
-        if (clickAttempts > 0) {
-            rotation += 360 / earlyMessages.length;
-            raceCar.style.transform = `rotate(${rotation}deg)`;
-        }
         clickAttempts++;
-        if (clickAttempts > earlyMessages.length) {
-            goBackButton.classList.remove("hide");
+
+        if (clickAttempts === 1) {
+            openButton.style.transform = "scale(1.5)";
+        } else if (clickAttempts === 2) {
+            openButton.style.transform = "scale(2.0)";
+        } else if (clickAttempts === 3) {
+            openButton.style.transform = "scale(3.0)";
+        } else if (clickAttempts === 4) {
+            openButton.style.transform = "scale(5.0)";
+        } else if (clickAttempts === 5) {
+            openButton.style.transform = "scale(7.5)";
+        } else if (clickAttempts === 6) {
+            // openButton.style.transform = "scale(1.0)";
+            // openButton.addEventListener("", () => {
+                changeScene(showDaisyScene);
+                // changeScene(showIntroScene);
+            // });
         }
     });
+    contentContainer.append(message, messageReady, openButton);
+    scene.append(contentContainer);
+}
+
+function showDaisyScene(scene) {
+    setBackground("bg-daisy");
+    const message = createElement("p", earlyMessages[0]);
+    message.classList.add("daisy-message");
+    
+    const button = createElement("button", "Go on ➡️");
+    button.classList.add("button");
+    const goBackButton = createElement("button", "Go back 🔙");
+    goBackButton.classList.add("button", "hide");
+
+    const buttonsContainer = document.createElement("div");
+    buttonsContainer.classList.add("buttons-container");
+
+    buttonsContainer.append(button, goBackButton);
+
     goBackButton.addEventListener("click", () => {
         changeScene(showIntroScene);
     });
-    contentContainer.append(title, message, buttonsContainer, raceContainer);
-    scene.append(contentContainer);
+
+    const daisyContainer = document.createElement("div");
+    daisyContainer.classList.add("daisy-container");
+
+    const daisyStartContainer = document.createElement("div");
+    daisyStartContainer.classList.add("daisy-start-container");
+    
+    const daisyPetals = [];
+    const daisyFallenPetals = [];
+    
+    let petalCount = 0;
+    let growingPetal = 0;
+    let clickCount = 0;
+
+    // 7 petali normali e 7 petali che cadono
+    for (let i = 0; i < 7; i++) {
+        const daisyPetal = document.createElement("img");
+        daisyPetal.src = "assets/images/daisy-petal.svg";
+        daisyPetal.classList.add("daisy-petal", `daisy-petal-${i + 1}`);
+        daisyPetals.push(daisyPetal);
+        daisyStartContainer.append(daisyPetal);
+        
+        const daisyFallenPetal = document.createElement("img");
+        daisyFallenPetal.src = "assets/images/daisy-fallen.svg";
+        daisyFallenPetal.classList.add("daisy-fallen", `daisy-fallen-${i + 1}`, "hide");
+        daisyFallenPetals.push(daisyFallenPetal);
+        daisyContainer.append(daisyFallenPetal);
+    }
+    
+    // centro della margherita
+    const daisyCenter = document.createElement("img");
+    daisyCenter.src = "assets/images/daisy-center.svg";
+    daisyCenter.classList.add("daisy-center");
+    
+    daisyStartContainer.append(daisyCenter);
+    daisyContainer.append(daisyStartContainer);
+
+    scene.append(message, buttonsContainer, daisyContainer);
+
+    button.addEventListener("click", () => {
+        clickCount++;
+
+        // Cambia messaggio a ogni click
+        message.textContent = earlyMessages[clickCount % earlyMessages.length];
+
+        // All'ottavo click compare il pulsante Go back
+        if (clickCount === 8) {
+            goBackButton.classList.remove("hide");
+        }
+    
+        const currentPetal = petalCount;
+    
+        // Dal terzo click, il fallen precedente inizia a svolazzare
+        if (clickCount > 1) {
+            const fallingPetal = (currentPetal - 1 + 7) % 7;
+    
+            daisyFallenPetals[fallingPetal].classList.add("falling");
+        }
+    
+        // Si stacca un nuovo petalo
+        daisyPetals[currentPetal].classList.remove("petal-appear");
+        daisyPetals[currentPetal].classList.add("petal-disappear");
+    
+        // Aggiorna l'indice del prossimo petalo da staccare
+        petalCount = (petalCount + 1) % 7;
+    
+        // Dal sesto click in poi, ricresce un petalo
+        if (clickCount >= 6) {
+            daisyPetals[growingPetal].classList.remove("petal-disappear");
+            daisyPetals[growingPetal].classList.add("petal-appear");
+    
+            daisyFallenPetals[growingPetal].classList.add("hide");
+            daisyFallenPetals[growingPetal].classList.remove("falling", "fallen-appear");
+    
+            growingPetal = (growingPetal + 1) % 7;
+        }
+
+        // Compare il fallen corrispondente al petalo appena staccato
+        daisyFallenPetals[currentPetal].classList.remove("hide", "falling");
+        daisyFallenPetals[currentPetal].classList.add("fallen-appear");
+    
+        // Dal secondo click compare il fallen corrispondente al petalo
+        // staccato al click precedente
+        // if (clickCount > 1) {
+        //     const fallenPetal = (currentPetal - 1 + 7) % 7;
+    
+        //     daisyFallenPetals[fallenPetal].classList.remove("hide", "falling");
+        //     daisyFallenPetals[fallenPetal].classList.add("fallen-appear");
+        // }
+    });
 }
 
 function showBirthdayDayUnlockedScene(scene) {
@@ -288,7 +332,7 @@ function showCakeScene(scene) {
 
 function showEnvelopeScene(scene) {
     setBackground("bg-envelope");
-    const title = createElement("h1", "Happy birthday, Fabio! 🎉");
+    const title = createElement("h1", "Happy birthday, Gaia! 🎉");
     const loading = createElement("p", "Just a little second...");
     scene.append(title, loading);
 

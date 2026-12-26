@@ -7,7 +7,7 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "Lora", serif;
+  font-family: "Playfair Display", serif;
   text-align: center;
 }
 
@@ -19,15 +19,17 @@ html, body {
 h1 {
   font-size: xxx-large;
   white-space: nowrap;
-  font-family: "Alfa Slab One", serif;
+  font-family: "Fredoka", sans-serif;
   font-weight: 400;
-  color: #ede3d3;
+  color: #8ccec6;
 }
 
 p {
   font-size: x-large;
-  color: #c7d6e8;
+  color: #b06459;
   margin-bottom: 5vh;
+  white-space: nowrap;
+  font-family: "Playfair Display", serif;
 }
 
 button {
@@ -36,19 +38,20 @@ button {
   top: 0;
   margin-top: 2.5vh;
   padding: 12px 24px;
-  border: 1px solid #9e452d;
+  border: 1px solid #b06459;
   border-radius: 20px;
-  font-family: "Arvo", serif;
+  font-family: "Fredoka", sans-serif;
   font-weight: 700;
   font-size: large;
-  color: #263b55;
-  background-color: #ef8547;
+  color: #a05d52;
+  z-index: 10;
+  background-color: #e6a096;
   cursor: pointer;
   box-shadow: 0 4px 0 #a65e4b, 0 6px 8px rgba(0, 0, 0, 0.25);
   transition: top 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
 }
 button:hover {
-  background-color: #f5a16b;
+  background-color: #c27b70;
 }
 button:active {
   top: 4px;
@@ -63,6 +66,23 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 17.5px;
+  margin-bottom: 5vh;
+}
+.buttons-container button {
+  width: 17.5vw;
+  margin: 0 auto;
+}
+
+.hide {
+  visibility: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
 }
 
 @media (max-width: 600px) {
@@ -100,7 +120,8 @@ button:focus-visible {
   margin: 0;
 }
 
-.too-early-message {
+.too-early-message,
+.too-early-ready-message {
   min-height: 3em;
   margin: 0;
   display: flex;
@@ -109,38 +130,200 @@ button:focus-visible {
   text-align: center;
 }
 
-.race-container {
+.too-early-ready-message {
   position: relative;
-  width: min(250px, 75vw);
-  aspect-ratio: 1/1;
-  margin-top: 5vh;
+  top: -25vh;
 }
-.race-container img {
-  position: absolute;
-  top: 0;
-  left: 0;
+
+.daisy-message {
+  min-height: 3em;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgb(230, 160, 150);
+  font-size: larger;
+  font-family: "Fredoka", sans-serif;
+}
+
+.daisy-container {
+  --daisy-size: 20vw;
+  position: relative;
   width: 100%;
   height: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
+  margin: 0 auto;
+  z-index: 1;
 }
 
-.race-car {
-  transition: transform 0.6s ease-in-out;
+.daisy-start-container {
+  position: relative;
+  width: var(--daisy-size);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+@keyframes daisy-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
 }
 
-.hide {
-  visibility: hidden;
+.daisy-center {
+  position: absolute;
+  width: 35%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
 }
 
-.hidden {
-  display: none;
+.daisy-petal {
+  position: absolute;
+  width: 25%;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+}
+.daisy-petal.petal-appear {
+  animation: petal-appear 0.75s ease-out forwards;
+}
+.daisy-petal.petal-disappear {
+  animation: petal-disappear 0.75s ease-in forwards;
+}
+@keyframes petal-appear {
+  from {
+    opacity: 0;
+    scale: 0.25;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes petal-disappear {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.25;
+  }
 }
 
-.visible {
-  display: block;
+.daisy-petal-1 {
+  transform: translate(-50%, -50%) rotate(5deg) translateX(-10%) translateY(-90%);
 }
 
+.daisy-petal-2 {
+  transform: translate(-50%, -50%) rotate(57.5deg) translateX(-10%) translateY(-90%);
+}
+
+.daisy-petal-3 {
+  transform: translate(-50%, -50%) rotate(110deg) translateX(-10%) translateY(-90%);
+}
+
+.daisy-petal-4 {
+  transform: translate(-50%, -50%) rotate(162.5deg) translateX(-10%) translateY(-90%);
+}
+
+.daisy-petal-5 {
+  transform: translate(-50%, -50%) rotate(215deg) translateX(-10%) translateY(-90%);
+}
+
+.daisy-petal-6 {
+  transform: translate(-50%, -50%) rotate(267.14deg) translateX(-10%) translateY(-90%);
+}
+
+.daisy-petal-7 {
+  transform: translate(-50%, -50%) rotate(315deg) translateX(-10%) translateY(-95%);
+}
+
+.daisy-fallen {
+  position: absolute;
+  width: calc(var(--daisy-size) * 0.6);
+  height: auto;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  z-index: 20;
+}
+.daisy-fallen.fallen-appear {
+  animation: fallen-appear 0.5s ease-out forwards;
+}
+.daisy-fallen.falling {
+  animation: fallen-appear 0.5s ease-out forwards, petal-fall 5s ease-in-out 0.01s forwards;
+}
+@keyframes fallen-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* posizioni iniziali dei petali staccati */
+.daisy-fallen-1 {
+  --initial-transform: translate(0%, -30%) rotate(-20deg);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-2 {
+  --initial-transform: translate(10%, -20%) rotate(-15deg);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-3 {
+  --initial-transform: translate(20%, 30%) rotate(5deg);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-4 {
+  --initial-transform: translate(-30%, 90%) rotate(35deg);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-5 {
+  --initial-transform: translate(-80%, 90%) rotate(-35deg) scaleX(-1);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-6 {
+  --initial-transform: translate(-120%, 20%) rotate(-15deg) scaleX(-1);
+  transform: var(--initial-transform);
+}
+
+.daisy-fallen-7 {
+  --initial-transform: translate(-100%, 40%) rotate(5deg) scaleX(-1);
+  transform: var(--initial-transform);
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: var(--initial-transform) translate(0, 0) rotate(30deg);
+  }
+  30% {
+    transform: var(--initial-transform) translate(15vw, 22.5vh) rotate(-30deg);
+  }
+  50% {
+    transform: var(--initial-transform) translate(-15vw, 37.5vh) rotate(30deg);
+  }
+  70% {
+    transform: var(--initial-transform) translate(15vw, 52.5vh) rotate(-30deg);
+  }
+  90% {
+    transform: var(--initial-transform) translate(-15vw, 67.5vh) rotate(30deg);
+  }
+  100% {
+    transform: var(--initial-transform) translate(15vw, 75vh) rotate(-30deg);
+  }
+}
 .cake {
   width: min(90vw, 450px);
   height: auto;
@@ -562,42 +745,6 @@ button:focus-visible {
   opacity: 1;
 }
 
-.interlude-image {
-  position: absolute;
-  z-index: 3;
-  width: 25%;
-  height: auto;
-  left: 50%;
-  bottom: 12.5vh;
-  opacity: 0;
-  transform: translate(-50%, 50%);
-}
-
-.interlude-image.rise {
-  opacity: 1;
-  animation: image-rise 1.5s ease-out forwards;
-}
-
-.interlude-image.sink {
-  animation: image-sink 1.5s ease-in forwards;
-}
-
-@keyframes image-rise {
-  from {
-    transform: translate(-50%, 50%);
-  }
-  to {
-    transform: translate(-50%, -95%);
-  }
-}
-@keyframes image-sink {
-  from {
-    transform: translate(-50%, -95%);
-  }
-  to {
-    transform: translate(-50%, 50%);
-  }
-}
 .seal-container {
   position: absolute;
   width: 150px;
@@ -695,7 +842,7 @@ button:focus-visible {
 }
 
 #bokeh-container.active {
-  background-color: #829bb8;
+  background-color: #FFFAEB;
 }
 
 .bokeh-dot {
@@ -714,13 +861,17 @@ button:focus-visible {
   }
 }
 .bg-intro {
-  background: linear-gradient(135deg, #101b2d 0%, #263b55 35%, #a65e4b 70%, #ef8547 100%);
+  background-color: #FFFAEB;
 }
 
 .bg-too-early {
-  background-color: #829bb8;
-  background-image: linear-gradient(90deg, rgba(38, 59, 85, 0.375) 55px, transparent 25px), linear-gradient(0deg, rgba(38, 59, 85, 0.375) 55px, transparent 25px);
+  background-color: #b8a482;
+  background-image: linear-gradient(90deg, rgba(255, 250, 225, 0.375) 55px, transparent 25px), linear-gradient(0deg, rgba(255, 250, 225, 0.375) 55px, transparent 25px);
   background-size: 65px 65px;
+}
+
+.bg-daisy {
+  background: radial-gradient(circle at 0% 0%, rgb(255, 195, 170) 0%, rgb(255, 252, 235) 25%, rgb(255, 235, 160) 50%, rgb(215, 255, 240) 75%, rgb(215, 235, 255) 100%);
 }
 
 .bg-cake {
